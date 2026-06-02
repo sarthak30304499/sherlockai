@@ -1,7 +1,7 @@
-# Crime Scene Object Detection & Automated Report Generation
+# SherlockAi (Crime Scene Investigator and Report Generator)
  
-> Custom YOLOv8 forensic object detector with NLP-powered automated reporting  
-> `Python` `YOLOv8` `OpenCV` `NLP` `PyTorch` `Object Detection`
+> Custom YOLOv8 forensic object detector with automated reporting  
+> `Python` `YOLOv8` `OpenCV` `Django` `PyTorch` `Object Detection` `ReportLab`
  
 ---
  
@@ -16,7 +16,7 @@ Forensic investigators manually review crime scene images to identify weapons, e
 An AI pipeline that does two things automatically:
  
 1. **Detects objects** in crime scene images using a custom-trained YOLOv8 model
-2. **Generates a structured forensic report** from detection results using NLP
+2. **Generates structured forensic and FIR reports** from detection results, outputting downloadable PDFs instantly.
  
 No manual annotation of findings. No manual report writing.
  
@@ -30,10 +30,10 @@ No manual annotation of findings. No manual report writing.
 - Multiple training iterations with accuracy improvements across rounds
 - Built on the YOLOv8 architecture for real-time capable inference
  
-### Report Generation — NLP Pipeline
-- Processes detection results (class, confidence, bounding box) into structured text
-- Outputs formatted forensic investigation reports automatically
-- Eliminates the manual documentation bottleneck for analysts
+### Report Generation
+- Processes detection results (class, confidence, bounding box) into structured reports.
+- Supports both **First Information Reports (FIR)** and **Forensic Science Laboratory Reports**.
+- Outputs beautifully formatted PDF documents automatically.
  
 ---
 
@@ -50,24 +50,22 @@ Crime Scene Image
          │  Detection results (objects, confidence scores, locations)
          ▼
 ┌─────────────────┐
-│  NLP Pipeline   │  ←── Converts detections to structured language
-│  (Reporting)    │
+│  Report System  │  ←── Formats inputs and findings into PDF
 └────────┬────────┘
          │
          ▼
-  Forensic Report (automated)
+  FIR or Forensic Report (automated)
 ```
  
 ---
 ## 🚀 Features
 
-✅ AI-based crime scene documentation</br >
-✅ Image processing for enhanced evidence capture</br >
-✅ YOLO object detection integration</br >
-✅ Automated report generation for legal use</br >
-✅ Collaboration tools for investigators</br >
-✅ Real-time insights and analytics</br >
-✅ Ensures legal accuracy and integrity of evidence</br >
+✅ AI-based crime scene documentation  
+✅ Image processing for enhanced evidence capture  
+✅ YOLO object detection integration  
+✅ Automated PDF report generation (FIR and Forensic) for legal use  
+✅ Simple web UI with 2 main generators  
+✅ Ensures legal accuracy and integrity of evidence  
 
 ---
 
@@ -76,10 +74,9 @@ Crime Scene Image
 | Component | Technology |
 |---|---|
 | Object Detection | YOLOv8 · PyTorch |
+| Web Application | Django · Python |
+| Report Generation | ReportLab · Python |
 | Image Processing | OpenCV · Python |
-| Report Generation | NLP · Python |
-| Data Processing | Pandas · NumPy |
-| Visualization | Matplotlib |
 ---
 
 ---
@@ -90,8 +87,8 @@ Crime Scene Image
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/aryanrajyaguru22/Crime_Scene.git
-   cd Crime_Scene
+   git clone https://github.com/sarthak30304499/sherlockai.git
+   cd sherlockai
    ```
 
 2. **Create a virtual environment**
@@ -104,12 +101,11 @@ Crime Scene Image
    source venv/bin/activate
    ```
 
-3. **Install lightweight dependencies**
+3. **Install dependencies**
 
    ```bash
    pip install -r requirements.txt
    ```
-
 
 4. **Run the application**
 
@@ -120,19 +116,15 @@ Crime Scene Image
 ---
 
 
-## 📊 Sample Output
+## 📊 Interface & Output
 
-![dashboard](assets/dashboard.png)<br />
-![report](assets/report.png)<br />
+![SherlockAi Home](assets/home_screenshot.png)<br />
 
 ---
 
 ## 👨‍💻 Contributors
 
-✨ **Aryan Rajyaguru** - [GitHub](https://github.com/aryanrajyaguru22)</br >
-✨ **Princy Patel** - [GitHub](https://github.com/Princy9114)</br >
-✨ **Mahek Patel** - [GitHub](https://github.com/MahekPatel11)</br >
-✨ **Umang Jadeja** - [GitHub](https://github.com/umang2640)</br >
+✨ **Sarthak Palgotra** ([sarthak30304499](https://github.com/sarthak30304499))
 
 ---
 
@@ -141,7 +133,3 @@ Crime Scene Image
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
-
-## 🌟 Show your support
-
-If you find this project useful, give it a ⭐ to help others discover it!
