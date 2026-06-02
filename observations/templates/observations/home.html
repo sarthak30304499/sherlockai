@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SherlockAi (Crime Scene Investigator and Report Generator)</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+    <style>
+        .home-container {
+            text-align: center;
+            max-width: 600px;
+            margin: auto;
+        }
+        .home-title {
+            font-size: 32px;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .option-btn {
+            display: block;
+            background-color: #C3B091;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .option-btn:hover {
+            background-color: #a99472;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="container home-container">
+        <h1 class="home-title">SherlockAi<br><span style="font-size: 20px; font-weight: 500;">(Crime Scene Investigator and Report Generator)</span></h1>
+        
+        <div class="options-container">
+            <a href="{% url 'forensic_index' %}" class="option-btn">Create Forensic Report</a>
+            <a href="{% url 'fir_index' %}" class="option-btn">Create FIR (First Information Report)</a>
+        </div>
+    </div>
+</body>
+</html>

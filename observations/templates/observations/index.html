@@ -3,48 +3,170 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Crime Scene Observation</title>
+    <title>SherlockAi (Crime Scene Investigator and Report Generator)</title>
     <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
 </head>
 <body>
     <form id="report-form" method="POST" action="{% url 'generate_report' %}" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="container">
-            <h2>Crime Scene Observation</h2>
+            <h2>SherlockAi (Crime Scene Investigator and Report Generator)</h2>
 
-            <label for="authority">Official Authority *</label>
-            <select id="authority" name="authority" required>
-                <option value="">Select Authority</option>
-                <option value="PI">PI</option>
-                <option value="PSI">PSI</option>
-                <option value="SP">SP</option>
-                <option value="DYSP">DYSP</option>
-            </select>
+            <!-- SECTION 1 -->
+            <fieldset class="form-section">
+                <legend>1. Authority & Complaint Details</legend>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="authority">Official Authority *</label>
+                        <select id="authority" name="authority" required>
+                            <option value="">Select Authority</option>
+                            <option value="Police Inspector">Police Inspector</option>
+                            <option value="Police Sub Inspector">Police Sub Inspector</option>
+                            <option value="Superintendent of Police">Superintendent of Police</option>
+                            <option value="Deputy Superintendent of Police">Deputy Superintendent of Police</option>
+                            <option value="Constable">Constable</option>
+                            <option value="Student / Researcher">Student / Researcher</option>
+                            <option value="Forensic Research Team Member">Forensic Research Team Member</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="authority-other" name="authority_other" placeholder="Please specify authority" style="display: none; margin-top: 8px;">
+                    </div>
+                    <div class="form-col">
+                        <label for="sho-station">Police Station (SHO) Name *</label>
+                        <input type="text" id="sho-station" name="sho_station" placeholder="e.g., Saket Police Station" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="sho-address">Station Address (City, State, PIN) *</label>
+                        <input type="text" id="sho-address" name="sho_address" placeholder="e.g., New Delhi, Delhi, 110017" required>
+                    </div>
+                </div>
+            </fieldset>
 
-            <label for="crime">Crime *</label>
-            <select id="crime" name="crime" required>
-                <option value="">Select Crime</option>
-                <option value="Accident">Accident</option>
-                <option value="Shooting">Shooting</option>
-                <option value="Murder">Murder</option>
-                <option value="Robbery">Robbery</option>
-            </select>
+            <!-- SECTION 2 -->
+            <fieldset class="form-section">
+                <legend>2. Complainant Personal Details</legend>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="complainant-name">Your Full Name *</label>
+                        <input type="text" id="complainant-name" name="complainant_name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="relationship-type">Relationship *</label>
+                        <select id="relationship-type" name="relationship_type" required>
+                            <option value="son of">Son of</option>
+                            <option value="daughter of">Daughter of</option>
+                            <option value="wife of">Wife of</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="relationship-name">Father's / Husband's Name *</label>
+                        <input type="text" id="relationship-name" name="relationship_name" placeholder="Enter relative's name" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="complainant-age">Your Age *</label>
+                        <input type="number" id="complainant-age" name="complainant_age" placeholder="Age" min="1" max="120" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="complainant-address">Complete Residence Address *</label>
+                        <input type="text" id="complainant-address" name="complainant_address" placeholder="Enter complete address" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="complainant-phone">Phone Number *</label>
+                        <input type="text" id="complainant-phone" name="complainant_phone" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email" required>
+                    </div>
+                </div>
+            </fieldset>
 
-            <label for="first-name">First Name</label>
-            <input type="text" id="first-name" name="first_name" placeholder="Enter first name">
+            <!-- SECTION 3 -->
+            <fieldset class="form-section">
+                <legend>3. Incident & Occurrence Details</legend>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="crime">Crime Category *</label>
+                        <select id="crime" name="crime" required>
+                            <option value="">Select Crime</option>
+                            <option value="Accident">Accident</option>
+                            <option value="Shooting">Shooting</option>
+                            <option value="Murder">Murder</option>
+                            <option value="Robbery">Robbery</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="crime-other" name="crime_other" placeholder="Please specify crime" style="display: none; margin-top: 8px;">
+                    </div>
+                    <div class="form-col">
+                        <label for="subject">Complaint Subject *</label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g., Theft of mobile phone / Assault" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="incident-date">Date of Incident *</label>
+                        <input type="date" id="incident-date" name="incident_date" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="incident-time">Time of Incident *</label>
+                        <input type="text" id="incident-time" name="incident_time" placeholder="e.g., 04:30 PM" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="incident-place">Exact Place of Occurrence *</label>
+                        <input type="text" id="incident-place" name="incident_place" placeholder="Location, landmarks, etc." required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="suspects">Suspect Details (if known)</label>
+                        <input type="text" id="suspects" name="suspects" placeholder="Name/description (default: Unknown persons)" value="Unknown persons">
+                    </div>
+                    <div class="form-col">
+                        <label for="witnesses">Witness Details (if any)</label>
+                        <input type="text" id="witnesses" name="witnesses" placeholder="Name, phone, etc. (default: None)" value="None">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="stolen-property">Details of Lost/Stolen Property (if applicable)</label>
+                        <textarea id="stolen-property" name="stolen_property" rows="3" placeholder="e.g.,&#10;* Item 1: Laptop (Make: Dell, Serial No: 1234)&#10;* Item 2: Cash amounting to Rs. 5,000/-"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="complaint-date">Date of Writing Complaint *</label>
+                        <input type="date" id="complaint-date" name="complaint_date" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="writing-place">Place of Writing Complaint *</label>
+                        <input type="text" id="writing-place" name="writing_place" placeholder="City where report is written" required>
+                    </div>
+                </div>
+            </fieldset>
 
-            <label for="last-name">Last Name</label>
-            <input type="text" id="last-name" name="last_name" placeholder="Enter last name">
-
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" placeholder="Enter email" required>
-
-            <!-- Updated for only 1 image upload -->
-            <label for="image">Upload Image *</label>
-            <input type="file" id="image" name="image" accept="image/*" required>
+            <!-- SECTION 4 -->
+            <fieldset class="form-section">
+                <legend>4. Evidence Upload</legend>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="image">Upload Crime Scene Image *</label>
+                        <input type="file" id="image" name="image" accept="image/*" required>
+                    </div>
+                </div>
+            </fieldset>
 
             {% if error %}
-                <p style="color: red;">{{ error }}</p>
+                <p style="color: #dc3545; font-weight: 600; text-align: center; background: rgba(220, 53, 69, 0.1); padding: 12px; border-radius: 8px; border: 1px solid rgba(220, 53, 69, 0.2);">{{ error }}</p>
             {% endif %}
 
             <button type="submit">Generate Report</button>
@@ -52,6 +174,47 @@
     </form>
 
     <!-- Including JavaScript file -->
-    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/scripts.js' %}"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Set current date as default for date inputs
+            const today = new Date().toISOString().split('T')[0];
+            const complaintDateInput = document.getElementById("complaint-date");
+            const incidentDateInput = document.getElementById("incident-date");
+            if (complaintDateInput) complaintDateInput.value = today;
+            if (incidentDateInput) incidentDateInput.value = today;
+
+            const authoritySelect = document.getElementById("authority");
+            const authorityOtherInput = document.getElementById("authority-other");
+
+            authoritySelect.addEventListener("change", function() {
+                if (this.value === "Other") {
+                    authorityOtherInput.style.display = "block";
+                    authorityOtherInput.required = true;
+                    authorityOtherInput.focus();
+                } else {
+                    authorityOtherInput.style.display = "none";
+                    authorityOtherInput.required = false;
+                    authorityOtherInput.value = "";
+                }
+            });
+
+            const crimeSelect = document.getElementById("crime");
+            const crimeOtherInput = document.getElementById("crime-other");
+
+            crimeSelect.addEventListener("change", function() {
+                if (this.value === "Other") {
+                    crimeOtherInput.style.display = "block";
+                    crimeOtherInput.required = true;
+                    crimeOtherInput.focus();
+                } else {
+                    crimeOtherInput.style.display = "none";
+                    crimeOtherInput.required = false;
+                    crimeOtherInput.value = "";
+                }
+            });
+        });
+    </script>
 </body>
 </html>

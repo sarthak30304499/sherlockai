@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Forensic Report - SherlockAi</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+    <style>
+        .exhibit-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .exhibit-col-small {
+            flex: 0 0 100px;
+        }
+        .exhibit-col-large {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <form id="report-form" method="POST" action="{% url 'generate_forensic_report' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <a href="{% url 'home' %}" style="text-decoration: none; color: #C3B091; font-weight: 600;">&larr; Back to Home</a>
+                <h2 style="margin: 0; flex: 1; text-align: center;">Forensic Science Laboratory Report</h2>
+                <div style="width: 120px;"></div>
+            </div>
+
+            <!-- SECTION 1: HEADER & CASE DETAILS -->
+            <fieldset class="form-section">
+                <legend>1. Report & Case Details</legend>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="report-no">Report No *</label>
+                        <input type="text" id="report-no" name="report_no" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="report-date">Date *</label>
+                        <input type="date" id="report-date" name="report_date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="police-station">Police Station *</label>
+                        <input type="text" id="police-station" name="police_station" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="fir-no">FIR No *</label>
+                        <input type="text" id="fir-no" name="fir_no" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="crime-no">Crime No *</label>
+                        <input type="text" id="crime-no" name="crime_no" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="sections">Sections of Law *</label>
+                        <input type="text" id="sections" name="sections" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="investigating-officer">Investigating Officer *</label>
+                        <input type="text" id="investigating-officer" name="investigating_officer" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 2: EXHIBITS RECEIVED -->
+            <fieldset class="form-section">
+                <legend>2. Exhibits Received</legend>
+                <p style="font-size: 12px; color: #555; margin-top: 0;">Leave rows blank if not needed.</p>
+                
+                <div class="exhibit-row">
+                    <div class="exhibit-col-small">
+                        <label>Exhibit No.</label>
+                        <input type="text" name="exhibit_no_1" value="Ex.1">
+                    </div>
+                    <div class="exhibit-col-large">
+                        <label>Description</label>
+                        <input type="text" name="exhibit_desc_1">
+                    </div>
+                    <div class="exhibit-col-large">
+                        <label>Condition of Seal</label>
+                        <input type="text" name="exhibit_seal_1">
+                    </div>
+                </div>
+
+                <div class="exhibit-row">
+                    <div class="exhibit-col-small">
+                        <input type="text" name="exhibit_no_2" value="Ex.2">
+                    </div>
+                    <div class="exhibit-col-large">
+                        <input type="text" name="exhibit_desc_2">
+                    </div>
+                    <div class="exhibit-col-large">
+                        <input type="text" name="exhibit_seal_2">
+                    </div>
+                </div>
+
+                <div class="exhibit-row">
+                    <div class="exhibit-col-small">
+                        <input type="text" name="exhibit_no_3" value="Ex.3">
+                    </div>
+                    <div class="exhibit-col-large">
+                        <input type="text" name="exhibit_desc_3">
+                    </div>
+                    <div class="exhibit-col-large">
+                        <input type="text" name="exhibit_seal_3">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 3: EXAMINATION DETAILS -->
+            <fieldset class="form-section">
+                <legend>3. Examination Details</legend>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="purpose">3. Purpose of Examination *</label>
+                        <textarea id="purpose" name="purpose" rows="2" required></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="methods">4. Methods of Examination *</label>
+                        <textarea id="methods" name="methods" rows="2" required></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="observations">5. Observations *</label>
+                        <textarea id="observations" name="observations" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="results">6. Results *</label>
+                        <textarea id="results" name="results" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="conclusion">7. Opinion / Conclusion *</label>
+                        <textarea id="conclusion" name="conclusion" rows="3" required></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 4: CERTIFICATION -->
+            <fieldset class="form-section">
+                <legend>8. Certification Details</legend>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="cert-place">Place *</label>
+                        <input type="text" id="cert-place" name="cert_place" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="cert-date">Date *</label>
+                        <input type="date" id="cert-date" name="cert_date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="expert-name">Name of Expert *</label>
+                        <input type="text" id="expert-name" name="expert_name" required>
+                    </div>
+                    <div class="form-col">
+                        <label for="expert-designation">Designation *</label>
+                        <input type="text" id="expert-designation" name="expert_designation" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 5: EVIDENCE UPLOAD -->
+            <fieldset class="form-section">
+                <legend>9. Evidence Upload</legend>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label for="image">Upload Crime Scene Image (Optional)</label>
+                        <input type="file" id="image" name="image" accept="image/*">
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit">Generate Forensic Report</button>
+        </div>
+    </form>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById("report-date").value = today;
+            document.getElementById("cert-date").value = today;
+        });
+    </script>
+</body>
+</html>

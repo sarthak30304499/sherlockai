@@ -1,78 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f8f9fa;
+    font-family: 'Inter', sans-serif;
+    background-image: url('../images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     text-align: center;
-    margin: 40px;
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
 }
+
+#report-form {
+    width: 100%;
+    max-width: 850px;
+}
+
 .container {
-    max-width: 500px;
-    margin: auto;
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.08);
+    text-align: left;
+    transition: transform 0.3s ease;
 }
+
 h2 {
-    margin-bottom: 20px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-size: 26px;
+    text-align: center;
+    letter-spacing: -0.5px;
 }
+
+.form-section {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.form-section legend {
+    font-weight: 700;
+    font-size: 13px;
+    color: #1a1a1a;
+    padding: 0 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -10px;
+    margin-left: -10px;
+}
+
+.form-col {
+    flex: 1;
+    min-width: 240px;
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box;
+}
+
 label {
     display: block;
     text-align: left;
-    margin-top: 10px;
-    font-weight: bold;
+    margin-top: 12px;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
-select, input, button {
+
+select, input[type="text"], input[type="email"], input[type="file"], input[type="number"], input[type="date"], input[type="password"], textarea {
     width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    box-sizing: border-box;
+    font-size: 14px;
+    color: #1a1a1a;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+select:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus, input[type="date"]:focus, input[type="password"]:focus, textarea:focus {
+    outline: none;
+    border-color: #C3B091;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 3px rgba(195, 176, 145, 0.25);
+}
+
+/* File input styling */
+input[type="file"] {
     padding: 10px;
-    margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-.file-input {
-    border: 2px dashed #007bff;
-    padding: 20px;
-    text-align: center;
+    background: rgba(255, 255, 255, 0.3);
     cursor: pointer;
 }
-.uploaded-files {
-    text-align: left;
-    margin-top: 10px;
-}
-.uploaded-files ul {
-    list-style-type: none;
-    padding: 0;
-}
-.uploaded-files li {
-    display: flex;
-    justify-content: space-between;
-    background: #f1f1f1;
-    margin-top: 5px;
-    padding: 5px;
-    border-radius: 5px;
-}
-.remove-btn, .update-btn {
+
+input[type="file"]::file-selector-button {
     border: none;
-    padding: 5px;
+    background: rgba(195, 176, 145, 0.15);
+    color: #8c795d;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
     cursor: pointer;
-    border-radius: 3px;
-    margin-left: 5px;
+    transition: all 0.2s ease;
+    margin-right: 10px;
 }
-.remove-btn {
-    background: red;
-    color: white;
+
+input[type="file"]::file-selector-button:hover {
+    background: rgba(195, 176, 145, 0.3);
 }
-.update-btn {
-    background: green;
-    color: white;
-}
-button {
-    background-color: #007bff;
+
+button[type="submit"] {
+    width: 100%;
+    background-color: #C3B091;
     color: white;
     font-size: 16px;
+    font-weight: 600;
     border: none;
     cursor: pointer;
-    margin-top: 15px;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(195, 176, 145, 0.4);
+    font-family: inherit;
 }
-button:hover {
-    background-color: #0056b3;
+
+button[type="submit"]:hover {
+    background-color: #a99472;
+    box-shadow: 0 6px 18px rgba(169, 148, 114, 0.5);
+    transform: translateY(-1px);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
 }
